@@ -1,0 +1,16 @@
+import './bootstrap';
+
+const password = document.querySelector('#password');
+const passwordToggle = document.querySelector('[data-password-toggle]');
+
+passwordToggle?.addEventListener('click', () => {
+    const showing = password.type === 'text';
+    password.type = showing ? 'password' : 'text';
+    passwordToggle.setAttribute('aria-pressed', String(!showing));
+    passwordToggle.setAttribute('aria-label', showing ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi');
+});
+
+document.querySelector('[data-menu-toggle]')?.addEventListener('click', () => {
+    document.querySelector('#dashboard-sidebar')?.classList.toggle('sidebar-open');
+});
+
