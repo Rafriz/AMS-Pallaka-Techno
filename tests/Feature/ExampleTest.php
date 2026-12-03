@@ -60,8 +60,45 @@ class ExampleTest extends TestCase
         $this->get('/dashboard')
             ->assertOk()
             ->assertSee('Halo, Halisah!')
-            ->assertSee('Surat uji dashboard')
-            ->assertSee('Surat Masuk');
+            ->assertSee('Jumlah Surat Masuk')
+            ->assertDontSee('Aktifitas Surat Terbaru');
+    }
+
+    public function test_authenticated_user_can_save_outgoing_letter_as_draft(): void
+    {
+        $user = User::create([
+            'name' => 'Halisah',
+            'nik' => '1234567890',
+            'email' => 'outgoing@example.test',
+            'password' => 'secret-password',
+        ]);
+
+        $response = $this->actingAs($user)->post(route('outgoing-letters.store'), [
+            'reference_number' => 'REF/001/2025',
+            'reference_date' => '2025-10-01',
+            'category' => 'Surat Dinas',
+            'confidentiality' => 'Biasa',
+            'urgency' => 'Penting',
+            'template' => 'Surat Dinas',
+            'body' => 'Undangan rapat koordinasi internal.',
+            'main_unit' => 'Administrasi',
+            'main_recipient' => 'Direktur',
+            'copy_unit' => 'Keuangan',
+            'copy_recipient' => 'Manajer',
+            'verifier' => 'Kepala Bagian',
+            'signatory' => 'Direktur',
+            'delivery_method' => 'electronic',
+            'action' => 'draft',
+        ]);
+
+        $response->assertRedirect(route('outgoing-letters.create'));
+        $this->assertDatabaseHas('letters', [
+            'type' => 'outgoing',
+            'reference_number' => 'REF/001/2025',
+            'subject' => 'Undangan rapat koordinasi internal.',
+            'status' => 'draft',
+            'created_by' => $user->id,
+        ]);
     }
 
     public function test_legacy_plaintext_password_is_migrated_on_login_with_remember_me(): void

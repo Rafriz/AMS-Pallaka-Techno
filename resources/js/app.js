@@ -14,3 +14,8 @@ document.querySelector('[data-menu-toggle]')?.addEventListener('click', () => {
     document.querySelector('#dashboard-sidebar')?.classList.toggle('sidebar-open');
 });
 
+document.querySelector('[data-file-name]')?.addEventListener('change', (event) => {
+    const file = event.currentTarget.files?.[0];
+    document.querySelector('#upload-filename').textContent = file?.name ?? 'Tidak ada file dipilih';
+});
+

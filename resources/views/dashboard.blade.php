@@ -8,19 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="dashboard-page">
-    <aside class="dashboard-sidebar" id="dashboard-sidebar">
-        <a class="sidebar-brand" href="{{ route('dashboard') }}">
-            <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M7 6v27l14-8 14 8V6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6v15m14-15v15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-            <span>EGS-AMS</span>
-        </a>
-        <nav class="sidebar-nav" aria-label="Navigasi utama">
-            <a class="nav-link active" href="{{ route('dashboard') }}"><span class="nav-icon">⌂</span>Dashboard</a>
-            <a class="nav-link" href="#surat-masuk"><span class="nav-icon">⇩</span>Surat Masuk<span class="nav-chevron">⌄</span></a>
-            <a class="nav-link" href="#surat-keluar"><span class="nav-icon">➤</span>Surat Keluar<span class="nav-chevron">⌄</span></a>
-            <a class="nav-link" href="#file-manager"><span class="nav-icon">▰</span>File Manajer</a>
-        </nav>
-        <div class="sidebar-bottom">EGS-AMS · Sistem Manajemen Arsip</div>
-    </aside>
+    @include('partials.dashboard-sidebar')
 
     <div class="dashboard-main">
         <header class="dashboard-topbar">
@@ -49,27 +37,6 @@
                 <article class="stat-card"><div><p>Perlu Verifikasi/Setujui</p><strong>{{ number_format($verificationCount, 0, ',', '.') }}</strong><span class="stat-badge gray">Menunggu</span></div><span class="stat-icon icon-purple">✿</span></article>
             </section>
 
-            <section class="activity-card">
-                <div class="activity-heading"><h2>Aktifitas Surat Terbaru</h2><a href="#aktivitas">Lihat semua aktifitas</a></div>
-                <div class="table-scroll">
-                    <table class="letters-table">
-                        <thead><tr><th>Jenis Surat</th><th>Nomor Surat</th><th>Perihal</th><th>Tanggal</th><th>Status</th></tr></thead>
-                        <tbody>
-                            @forelse ($recentLetters as $letter)
-                                <tr>
-                                    <td><span class="type-badge {{ $letter->type === 'incoming' ? 'incoming' : 'outgoing' }}">{{ $letter->type === 'incoming' ? 'Surat Masuk' : 'Surat Keluar' }}</span></td>
-                                    <td class="muted-cell">{{ $letter->number }}</td>
-                                    <td>{{ $letter->subject }}</td>
-                                    <td>{{ $letter->document_date->translatedFormat('d F Y') }}</td>
-                                    <td><span class="status-badge status-{{ $letter->status }}">{{ match ($letter->status) { 'new' => 'Baru', 'pending' => 'Pending', 'action' => 'Perlu tindakan', 'draft' => 'Draft', 'scheduled' => 'Terjadwal', 'verification' => 'Menunggu', default => 'Selesai' } }}</span></td>
-                                </tr>
-                            @empty
-                                <tr><td colspan="5" class="empty-row">Belum ada data surat. Jalankan seeder untuk menampilkan data contoh.</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
-            </section>
         </main>
     </div>
 </body>
